@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gestión de citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="formularioCita" (ngSubmit)="agregarCita()">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Crea una nueva cita</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-item>
+          <ion-label position="stacked">Cita</ion-label>
+          <ion-textarea formControlName="frase" placeholder="Mínimo 5 caracteres"></ion-textarea>
+        </ion-item>
+        <ion-text color="danger" *ngIf="formularioCita.get('frase')?.touched && formularioCita.get('frase')?.invalid">
+          <p class="ion-padding-start">* La frase es obligatoria (mín. 5 caracteres).</p>
+        </ion-text>
+
+        <ion-item>
+          <ion-label position="stacked">Autor</ion-label>
+          <ion-input formControlName="autor" placeholder="Mínimo 2 caracteres"></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="formularioCita.get('autor')?.touched && formularioCita.get('autor')?.invalid">
+          <p class="ion-padding-start">* El nombre del autor es obligatorio (mín. 2 caracteres).</p>
+        </ion-text>
+
+        <ion-button expand="block" type="submit" [disabled]="formularioCita.invalid" class="ion-margin-top">
+          AGREGAR <ion-icon slot="end" name="add-outline"></ion-icon>
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </form>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Citas registradas</ion-label>
+    </ion-list-header>
+    <ion-item *ngFor="let cita of listaCitas; let i = index">
+      <ion-label>
+        <h3>{{ cita.frase }}</h3>
+        <p>{{ cita.autor }}</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" color="danger" (click)="eliminar(i)">
+        <ion-icon name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </ion-list>
+</ion-content>

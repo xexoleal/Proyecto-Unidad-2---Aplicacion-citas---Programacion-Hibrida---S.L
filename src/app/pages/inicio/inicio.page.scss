@@ -1,0 +1,28 @@
+.container-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80%;
+    padding: 20px;
+}
+
+.frase-texto {
+    font-style: italic;
+    color: var(--ion-color-primary);
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.autor-texto {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 10px;
+    display: block;
+}
+
+
+.ion-margin-top {
+    margin-top: 25px;
+}

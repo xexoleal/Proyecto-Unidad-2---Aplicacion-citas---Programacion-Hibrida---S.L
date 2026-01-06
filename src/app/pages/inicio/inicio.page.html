@@ -1,0 +1,43 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Citas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/configuracion">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+
+  <div class="container-center">
+    <ion-card *ngIf="citaActual">
+
+      <div *ngIf="puedeBorrar" class="ion-text-right ion-padding-horizontal">
+        <ion-button fill="clear" color="danger" (click)="borrarCitaActual()">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <ion-card-content>
+        <h2 class="frase-texto">"{{ citaActual.frase }}"</h2>
+        <p class="autor-texto">— {{ citaActual.autor }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="ion-margin-top">
+      <ion-button (click)="siguienteCita()" shape="round" fill="outline">
+        <ion-icon slot="start" name="refresh-outline"></ion-icon>
+        Otra cita
+      </ion-button>
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/gestion-citas">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
